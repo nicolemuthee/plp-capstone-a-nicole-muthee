@@ -1,0 +1,10 @@
+metric,value,definition,unit,caveat
+Registered users,3000,Distinct synthetic user IDs,users,Generated data only
+Transactions generated,12000,Transaction event rows before chronology validation,transactions,Generated data only
+Pre-signup transactions,3737,Transactions with txn_date earlier than signup_date,transactions,Excluded from chronology-sensitive metrics
+Chronology-valid transactions,8263,Transactions on or after signup_date,transactions,Generated data only
+Valid transaction value,10956778,Sum of amount for chronology-valid transactions,KES,Simulated transaction amount not actual revenue or profit
+Activated users,2716,Distinct users with at least one chronology-valid transaction,users,Generated data only
+Activation rate,90.53,Activated users divided by all registered users,percent,Generated data only
+Group A conversion,10.46,Converted users divided by Group A assignments,percent,Simulated experiment
+Group B conversion,13.81,Converted users divided by Group B assignments,percent,Simulated experiment
