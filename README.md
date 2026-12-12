@@ -80,7 +80,7 @@ Run notebooks in order: `01_cleaning.ipynb`, `02_eda.ipynb`, then `03_analysis.i
 
 ## Dashboard / visual report
 
-A static SVG visual report is included at [reports/visual_report.svg](reports/visual_report.svg). It is a repository-hosted visual summary, not a live Looker Studio, Power BI or Tableau dashboard. A live dashboard link must be added here after publishing one in an approved BI tool. The assignment's BI-tool dashboard requirement is not yet complete.
+A static SVG visual report is included at [reports/visual_report.svg](reports/visual_report.svg). Run `python reports/build_deliverables.py` to generate the one-page [visual_report.pdf](reports/visual_report.pdf). This is a repository-hosted report, not a live Looker Studio, Power BI or Tableau dashboard; a live BI dashboard link can be added here after publishing one in an approved tool.
 
 ## Reports and presentation
 
