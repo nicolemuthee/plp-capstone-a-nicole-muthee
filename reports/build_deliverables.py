@@ -38,6 +38,43 @@ story.append(Spacer(1,8))
 story.append(Paragraph("Privacy: no real customer data or direct identifiers are used. Outputs are aggregate. See data/README.md for the full ethics statement.",styles["SmallBody"]))
 SimpleDocTemplate(str(REPORTS/"executive_summary.pdf"),pagesize=A4,rightMargin=18*mm,leftMargin=18*mm,topMargin=15*mm,bottomMargin=15*mm).build(story)
 
+# One-page visual report PDF
+visual_story = [
+    Paragraph("PesaPap Growth Analytics — Visual Report", styles["Title"]),
+    Paragraph("Track A | Synthetic teaching data | Seed 77", styles["Italic"]),
+    Spacer(1, 12),
+    Paragraph("Headline scorecard", styles["Heading2"]),
+]
+visual_data = [
+    ["Metric", "Value", "Definition"],
+    ["Registered users", "3,000", "Distinct generated user IDs"],
+    ["Valid transactions", "8,263", "Transactions on/after signup date"],
+    ["Transaction value", "KES 10,956,778", "Sum of valid simulated transaction amounts"],
+    ["Activated users", "2,716", "Users with at least one valid transaction"],
+    ["Activation rate", "90.53%", "Activated / registered users"],
+    ["Pre-signup transactions", "3,737 (31.14%)", "Flagged and excluded from chronology-sensitive analysis"],
+    ["Group A / B conversion", "10.46% / 13.81%", "Simulated onboarding experiment"],
+]
+visual_table = Table(visual_data, colWidths=[42*mm, 38*mm, 92*mm], repeatRows=1)
+visual_table.setStyle(TableStyle([
+    ("BACKGROUND",(0,0),(-1,0),colors.HexColor("#1F4E78")),
+    ("TEXTCOLOR",(0,0),(-1,0),colors.white),
+    ("FONTNAME",(0,0),(-1,0),"Helvetica-Bold"),
+    ("GRID",(0,0),(-1,-1),0.4,colors.HexColor("#C8D2E0")),
+    ("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,colors.HexColor("#F1F5F9")]),
+    ("VALIGN",(0,0),(-1,-1),"TOP"),
+    ("FONTSIZE",(0,0),(-1,-1),8),
+    ("TOPPADDING",(0,0),(-1,-1),8),
+    ("BOTTOMPADDING",(0,0),(-1,-1),8),
+]))
+visual_story += [visual_table, Spacer(1, 12),
+    Paragraph("Business interpretation", styles["Heading2"]),
+    Paragraph("The data-quality result is a key finding: nearly one-third of generated transactions pre-date the associated signup date. A robust analytics process must flag and investigate this chronology issue before interpreting activation or customer value.", styles["SmallBody"]),
+    Paragraph("The simulated onboarding variant has a higher conversion rate than control in this generated sample. This is a hypothesis for a properly governed real-world test, not proof of a real product effect.", styles["SmallBody"]),
+    Paragraph("Limitations: all data is synthetic; amounts are not actual revenue or profit; no real customer identities are present. See data/README.md and reports/executive_summary.md.", styles["SmallBody"])
+]
+SimpleDocTemplate(str(REPORTS/"visual_report.pdf"),pagesize=A4,rightMargin=15*mm,leftMargin=15*mm,topMargin=14*mm,bottomMargin=14*mm).build(visual_story)
+
 # 8-slide PDF, comfortably within the 10-slide maximum
 slides=[
 ("The decision","Can we improve digital-finance growth by measuring activation and testing onboarding? Stakeholder: hypothetical growth lead. Decision: whether to validate a simplified journey."),
