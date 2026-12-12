@@ -55,6 +55,7 @@ reports/
   visual_report.svg
   slides.md
   stakeholder_summary.csv
+  build_deliverables.py
 generate_data.py
 requirements.txt
 README.md
@@ -86,6 +87,7 @@ A static SVG visual report is included at [reports/visual_report.svg](reports/vi
 - [Executive summary](reports/executive_summary.md)
 - [Stakeholder summary table](reports/stakeholder_summary.csv) — opens in Excel and can be filtered.
 - [Presentation storyboard](reports/slides.md) — 8-slide content for a 10-minute presentation.
+- `python reports/build_deliverables.py` generates the PDF executive summary, 8-slide PDF deck and formatted Excel workbook locally.
 
 ## Dataset source, licence and ethics
 
