@@ -20,6 +20,19 @@ The figures below are generated from the included seed-77 dataset and are reprod
 - 2,716 users have at least one valid transaction (90.53% activation among registered synthetic users).
 - In the simulated onboarding experiment, Group B converts at 13.81% versus 10.46% in Group A. The notebooks calculate the test statistic, p-value and confidence interval from the generated data; this is a simulated result, not evidence about real customers.
 
+## Phase 1 — Project brief
+
+- **Stakeholder:** hypothetical digital-financial-services growth lead.
+- **Business question:** where should the team focus to improve customer activation and sustainable transaction activity, and is a simplified onboarding journey worth validating?
+- **Decision:** whether to commission a controlled real-customer onboarding experiment and which aggregate growth indicators to monitor.
+- **Analytical questions:**
+  1. How many registered users become activated after signup?
+  2. Which products and counties contribute the most chronology-valid transaction value?
+  3. How do monthly transaction value and volume change over time?
+  4. How do acquisition channels compare on registrations and activation?
+  5. Does the simulated onboarding variant show a conversion difference from control?
+- **Success measures:** reproducible data-quality audit and cleaning log; documented six-dimension quality review; at least five SQL questions; defined KPI scorecard; EDA charts; and an appropriately interpreted statistical test. A production decision would additionally require real, governed data and business guardrails.
+
 ## Tools
 
 Python, pandas, NumPy, SQLite, SQL, SciPy, Matplotlib, Seaborn, Jupyter, Excel-compatible CSV.
@@ -66,7 +79,7 @@ Run notebooks in order: `01_cleaning.ipynb`, `02_eda.ipynb`, then `03_analysis.i
 
 ## Dashboard / visual report
 
-A static SVG visual report is included at [reports/visual_report.svg](reports/visual_report.svg). It is a repository-hosted visual summary, not a live Looker Studio, Power BI or Tableau dashboard. A live dashboard link must be added here after publishing one in an approved BI tool.
+A static SVG visual report is included at [reports/visual_report.svg](reports/visual_report.svg). It is a repository-hosted visual summary, not a live Looker Studio, Power BI or Tableau dashboard. A live dashboard link must be added here after publishing one in an approved BI tool. The assignment's BI-tool dashboard requirement is not yet complete.
 
 ## Reports and presentation
 
